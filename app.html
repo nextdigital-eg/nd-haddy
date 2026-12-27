@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هدّي العميل — التطبيق</title>
+<meta name="description" content="٢٤ رد على العميل الزعلان، مكتوبين على سياسة متجرك.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:26px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tones{display:flex;gap:6px}
+.tone{flex:1;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:11px;padding:9px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tone.on{background:#e8f2ec;border-color:#9dc3b1;color:var(--accent)}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent);margin-top:9px}
+.grp{margin:26px 0 8px;font-size:18px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card .q{font-weight:800;font-size:15.5px;margin:0 0 8px}
+.card .a{color:#2c2a26;font-size:14.5px;line-height:1.7;white-space:pre-wrap;margin:0 0 10px}
+.cp{border:1px solid var(--line);background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer}
+.cp.ok{background:#e8f2ec;border-color:#9dc3b1}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+</style></head><body>
+<div class="top"><div class="wrap"><b>هدّي العميل</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>٢٤ رد على العميل الزعلان</h1>
+<p class="sub">املا سياسة متجرك مرة واحدة، وكل رد يتكتب على مقاسك — تنسخه وتبعته على واتساب.</p>
+<div class="panel">
+  <label class="fld"><span>اسم المتجر</span><input id="f-store" value="نور ستور"></label>
+  <label class="fld"><span>المنتج اللي بيتكرر فيه الشكوى</span><input id="f-product" value="طقم ملايات"></label>
+  <div class="two">
+    <label class="fld"><span>مدة الاسترجاع (أيام)</span><input id="f-days" value="14"></label>
+    <label class="fld"><span>السعر</span><input id="f-price" value="750 ج.م"></label>
+  </div>
+  <label class="fld"><span>مين بيدفع شحن الرجوع؟</span>
+    <select id="f-return">
+      <option value="own">إحنا بندفع شحن الرجوع</option>
+      <option value="cust">العميل بيدفع شحن الرجوع</option>
+      <option value="case">حسب سبب الإرجاع</option>
+    </select>
+  </label>
+  <label class="fld"><span>نبرة الردود</span>
+    <div class="tones">
+      <button class="tone on" data-t="ودود">ودود</button>
+      <button class="tone" data-t="مباشر">مباشر</button>
+      <button class="tone" data-t="مختصر">مختصر</button>
+    </div>
+  </label>
+  <button class="btn" id="gen">جهّز الردود</button>
+  <button class="btn alt" id="copyAll">انسخ كل الردود</button>
+</div>
+<div id="out"></div>
+<p class="foot">الردود قوالب: راجع أي سطر فيه وعد (استرجاع / تعويض / مدة) على سياستك قبل الإرسال.</p>
+</div>
+<script>
+var DATA = [{"t": "التأخير", "q": "الأوردر اتأخر، في إيه؟", "a": "أوردر {product} اتأخر عن الميعاد، وده مش مقبول مننا. أنا بتابع الشحنة دلوقتي وبرجعلك بميعاد جديد النهاردة، مش بكرة.", "x": "ولو الميعاد الجديد مش مناسب ليك، قولي وأنا ألغيه وأرجّعلك فلوسك كاملة."}, {"t": "التأخير", "q": "الأوردر لسه مجاش خالص", "a": "فاهم إن {product} لسه مجاش، وأنا مش هسيبك تلف ورا حد. بعتلك رقم تتبع الشحنة، ولو مفيش تحرك خلال ٢٤ ساعة ببعتلك واحد تاني على حسابنا.", "x": "ولو مش عايز تستنى، الفلوس ترجعلك على طول من غير كلام."}, {"t": "التأخير", "q": "المندوب مش بيرد عليّ", "a": "المندوب مش بيرد، وده تقصير مننا إحنا مسؤولين عنه مش انت. أنا بكلم الشركة دلوقتي وببعتلك اسم وميعاد محدد قبل آخر اليوم.", "x": "مش هسيبك تفضل تجرب رقم مش بيرد."}, {"t": "التأخير", "q": "العنوان غلط وطلبوا مني أدفع تاني", "a": "لو العنوان اتكتب غلط من عندنا، مفيش أي مبلغ إضافي عليك. أنا بصلّح العنوان مع الشركة و{product} بيوصل على عنوانك الصح.", "x": "ابعتلي العنوان بالتفصيل وأنا مسؤول عن التصحيح."}, {"t": "مش زي المتوقع", "q": "المقاس طلع غلط", "a": "المقاس مش مريح ليك، وده حقك ترجعه. بنستبدله بمقاس تاني خلال {days} يوم من الاستلام، والشحن على حسابنا لو الغلط من عندنا.", "x": "ابعتلي المقاس اللي عايزه وأنا أظبط الشحنة."}, {"t": "مش زي المتوقع", "q": "اللون مختلف عن الصورة", "a": "اللون مش زي اللي في الصورة، وده مش اللي وعدناك بيه. بنستبدله باللون الصح أو نرجّعلك فلوسك — انت تختار.", "x": "والصور في المتجر بقت من نفس الشحنة عشان ميتكررش."}, {"t": "مش زي المتوقع", "q": "الخامة أقل من اللي شوفته", "a": "لو الخامة مش زي ما وصفتها، مفيش كلام كتير: ترجّع وفلوسك ترجع كاملة.", "x": "وأنا هعدّل الوصف عشان محدش يتفاجئ تاني."}, {"t": "مش زي المتوقع", "q": "المنتج مختلف تمامًا عن اللي طلبته", "a": "ده غلط مننا. {product} اللي وصلك مش اللي طلبته، والشحنة الصح بتطلعلك على حسابنا، والغلط بنستلمه إحنا.", "x": "مش هتستنى ترجّع حاجة بنفسك."}, {"t": "مكسور أو عيب", "q": "وصل مكسور", "a": "مكسور مش مقبول. صوّره وبعتهولي، وبنبعتلك بديل جديد على حسابنا من غير ما ترجّع القديم الأول.", "x": "ولو مفيش بديل متاح دلوقتي، فلوسك ترجع كاملة."}, {"t": "مكسور أو عيب", "q": "ناقصة قطعة", "a": "القطعة الناقصة بتتبعتلك لوحدها النهاردة، ومش هتدفع عليها شحن.", "x": "قولي القطعة اللي ناقصة بالظبط وأنا أجهزها."}, {"t": "مكسور أو عيب", "q": "مش شغال زي ما هو مكتوب", "a": "لو {product} مش شغال زي ما هو مكتوب، ده عيب في المنتج مش فيك. بنستبدله أو نرجّع فلوسك، وانت تختار.", "x": "مش محتاج تشرح كتير — وصف المشكلة كفاية."}, {"t": "مكسور أو عيب", "q": "واضح إنه مستعمل قبل كده", "a": "لو {product} وصلك مستعمل، ده غلط كبير ومش هيعدي. فلوسك ترجع كاملة والمنتج مش هترجّعه.", "x": "وأنا بوقف الشحنة دي من المصدر عشان ميحصلش مع حد تاني."}, {"t": "الاسترجاع والفلوس", "q": "عايز أرجّع", "a": "من حقك ترجّع {product} خلال {days} يوم من الاستلام. قولي السبب بس وأنا أظبط الاستلام.", "x": "من غير محاكمة ولا أسئلة كتير."}, {"t": "الاسترجاع والفلوس", "q": "فلوسي هترجع امتى؟", "a": "فلوسك بترجع خلال ٣ أيام عمل من استلام المرتجع، وبرسلك تأكيد أول ما تتم.", "x": "لو الدفع كان عند الاستلام، بحوّلك على فودافون كاش أو حساب بنكي — اللي يريحك."}, {"t": "الاسترجاع والفلوس", "q": "مين بيدفع شحن الرجوع؟", "a": "{returnship}", "x": "مش هتفاجئ بمبلغ مش متوقع."}, {"t": "الاسترجاع والفلوس", "q": "عايز أستبدل مش أرجّع", "a": "الاستبدال أسهل من الاسترجاع: بنبعتلك {product} الجديد، وأول ما يوصل بندي القديم للمندوب في نفس اللحظة.", "x": "قولي المقاس أو اللون وأنا أأكدلك المتاح دلوقتي."}, {"t": "الزعل والكلام", "q": "بيهدد بكومنت وحش", "a": "حقك تقول رأيك، وأنا مش هطلب منك تمسح حاجة. خليني أحل المشكلة الأول: {product} هيتستبدل أو فلوسك ترجع، وبعدها اكتب اللي شفته.", "x": "أنا بس عايز المشكلة تتقفل عندك."}, {"t": "الزعل والكلام", "q": "بيهدد بحماية المستهلك", "a": "مش هطلب منك تسيب حقك، وقانون حماية المستهلك معاك. أنا بعرض الحل النهاردة: استرجاع كامل وفلوسك ترجع، وأي مستند محتاجه أبعتهولك.", "x": "ولو الحل مش عاجبك، براحتك تكمل بالطريق الرسمي وأنا مش هتهرب."}, {"t": "الزعل والكلام", "q": "بيشتم في الرسايل", "a": "أنا فاهم إنك متضايق ومحق، ومش هرد على الكلام. خليني أتكلم في المشكلة بس: {product} ترجّعه وفلوسك ترجع.", "x": "ولو تحب نكمل، أنا موجود على طول."}, {"t": "الزعل والكلام", "q": "«مش هشتري منك تاني»", "a": "فاهم، وثقتك أهم من الأوردر. خد حقك كامل النهاردة، ولو حبيت ترجع بعدين أنا موجود.", "x": "ومش هبعتلك عروض من غير ما تطلب."}, {"t": "رجّع العميل", "q": "عايز أعوّضه — أعمل إيه؟", "a": "أحسن تعويض مش كلام: خصم على الأوردر الجاي حتى لو المشكلة صغيرة. قوله: «١٠٪ على أوردرك الجاي».", "x": "الخصم أرخص من شحن رجوع وفلوس ترجع."}, {"t": "رجّع العميل", "q": "عايزه يشتري تاني بعد مشكلة", "a": "بعد ما المشكلة اتحلت، ابعته سؤال بسيط: «وصل تمام المرة دي؟» — ده مش عرض بيع.", "x": "ولو رد إنه تمام، ساعتها بس اعرض عليه الجديد."}, {"t": "رجّع العميل", "q": "عايز تقييم بعد الحل", "a": "بعد ما يرتاح، اطلب حاجة صغيرة: «لو الكلام ده ساعدك، سطرين على الصفحة هيفرقوا معايا».", "x": "متطلبش تقييم قبل ما تحل."}, {"t": "رجّع العميل", "q": "عميل زعلان على السعر بعد الاستلام", "a": "السعر كان واضح قبل الأوردر، بس مش هجادله. لو الفرق بسيط، اعمله كوبون على الأوردر الجاي بدل ما ترجّع.", "x": "التعويض أرخص من عميل بيتكلم عنك وحش."}];
+var tone = 'ودود';
+var PRE = {'ودود':'أنا آسف على اللي حصل، ', 'مباشر':'', 'مختصر':''};
+
+function val(id){return (document.getElementById(id).value||'').trim();}
+var RET = {own:'شحن الرجوع علينا إحنا طول ما المشكلة من عندنا.', cust:'شحن الرجوع على العميل، ومش بيزيد عن نفس سعر الشحن اللي دفعته في الأوردر.', case:'شحن الرجوع بيتحدد على حسب السبب: لو المشكلة مننا علينا، ولو تغيير رأي على العميل.'};
+function fill(t){
+  var d = val('f-days');
+  return t.replace(/\{store\}/g, val('f-store')).replace(/\{product\}/g, val('f-product'))
+          .replace(/\{price\}/g, val('f-price')).replace(/\{days\}/g, d || '14')
+          .replace(/\{returnship\}/g, RET[val('f-return')] || RET['case']);
+}
+function answer(item){
+  var a = PRE[tone] + item.a + ' ' + item.x;
+  if (tone === 'مختصر') a = item.a;
+  return fill(a).replace(/\s+/g,' ').trim();
+}
+function render(){
+  var out = document.getElementById('out');
+  out.innerHTML = '';
+  var last = null;
+  DATA.forEach(function(item, i){
+    if (item.t !== last){ var h=document.createElement('div'); h.className='grp'; h.textContent=item.t; out.appendChild(h); last=item.t; }
+    var card=document.createElement('div'); card.className='card';
+    var q=document.createElement('p'); q.className='q'; q.textContent=(i+1)+'. '+item.q;
+    var a=document.createElement('p'); a.className='a'; a.textContent=answer(item);
+    var b=document.createElement('button'); b.className='cp'; b.textContent='انسخ';
+    b.onclick=function(){ copy(a.textContent, b); };
+    card.appendChild(q); card.appendChild(a); card.appendChild(b); out.appendChild(card);
+  });
+}
+function copy(text, btn){
+  var done=function(){ if(btn){btn.textContent='اتنسخ ✓'; btn.classList.add('ok'); setTimeout(function(){btn.textContent='انسخ'; btn.classList.remove('ok')},1500);} };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){fb(text,done)}); }
+  else fb(text,done);
+}
+function fb(text, done){
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+document.querySelectorAll('.tone').forEach(function(b){
+  b.onclick=function(){ document.querySelectorAll('.tone').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); tone=b.dataset.t; render(); };
+});
+document.getElementById('gen').onclick=render;
+document.getElementById('copyAll').onclick=function(){
+  var all=DATA.map(function(it,i){return (i+1)+'. '+it.q+'\n'+answer(it);}).join('\n\n');
+  copy(all, document.getElementById('copyAll'));
+};
+render();
+</script></body></html>
